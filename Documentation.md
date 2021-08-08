@@ -1,4 +1,7 @@
 # Basic usage
+
+## `class` macro
+
 ```nim
 import oolib
 
@@ -21,6 +24,12 @@ doAssert steve.name == "Steve"
 doAssert steve.age == 100
 ```
 
-## Auto definition of constructor
-`class` macro defines constructor from the result of parsing member variables.<br/>
-A member variable of class can be set to default value.
+### modifiers
+Modifiers such as `pub`, `of` and `distinct` can be passed as first argument and each has its own following role.
+#### `pub`
+It's instead of `*`.
+
+### Auto definition of constructor
+`class` macro defines constructor from the result of parsing member variables.
+
+A member variables of class can be set to default values.
