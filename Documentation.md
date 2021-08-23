@@ -63,6 +63,7 @@ Superclass must be marked with `{.open.}`.
 `Note`: For now, only object can be inherited.
 
 ### Distinct
+**Sorry, this section is WIP** 🚧
 
 
 ## Auto definition of constructor
