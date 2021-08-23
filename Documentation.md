@@ -51,6 +51,7 @@ class B of A:
 class B(A): # error!
   discard
 
+# isn't marked with `{.open.}`
 class C:
   discard
 
@@ -59,9 +60,10 @@ class D of C: # error!
 ```
 Superclass must be marked with `{.open.}`.
 
-Note: For now, only object can be inherited.
+`Note`: For now, only object can be inherited.
 
 ### Distinct
+
 
 ## Auto definition of constructor
 `class` macro defines constructor from the result of parsing member variables.
