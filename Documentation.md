@@ -1,5 +1,4 @@
 # oolib.class
-### `class(head, body: untyped): untyped`
 
 ```nim
 import oolib
@@ -27,6 +26,7 @@ doAssert steve.age == 100
 Like type definitions, `class` can have some modifiers.
 ### `pub`
 It's instead of `*`.
+
 example:
 ```nim
 # `A` is accessible from other modules
@@ -60,13 +60,28 @@ class D of C: # error!
 ```
 Superclass must be marked with `{.open.}`.
 
-`Note`: For now, only object can be inherited.
+Note: For now, only object can be inherited.
 
 ### Distinct
-**Sorry, this section is WIP** 🚧
+Grammer is as follows:
+```nim
+class B(distinct A):
+  discard
+```
 
 
-## Auto definition of constructor
+## Member variables and constructor
 `class` macro defines constructor from the result of parsing member variables.
+A member variables of class start with `var` and can be set to default values.
 
-A member variables of class can be set to default values.
+example:
+```nim
+class A:
+  var a: int
+  var b: string
+
+class B:
+  var
+    c: string = "default"
+    d: float = 1.5
+```
