@@ -3,7 +3,7 @@ OOlib is a nimble package that can be used for object-oriented programming.
 
 ## Installation
 ```sh
-nimble install OOlib
+nimble install oolib
 ```
 
 ## Usage
