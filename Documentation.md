@@ -77,7 +77,7 @@ class A(int):
 
 
 ## Member variables and constructor
-`class` macro defines constructor from the result of parsing member variables.
+`class` macro generates constructor from the result of parsing member variables.
 Member variables of class start with `var` and can be set to default values.
 
 example:
@@ -92,3 +92,16 @@ class B:
     d = 1.5
 ```
 It works well without type annotations!
+
+# oolib.isClass
+It returns whether a type is class or not.
+example:
+```nim
+class A:
+  discard
+
+let a = A()
+
+# Both are available
+assert A.isClass()
+assert a.isClass()
