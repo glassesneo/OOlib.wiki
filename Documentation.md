@@ -7,7 +7,7 @@ import oolib
 class Human:
   var
     name*: string
-    age*: int = 0
+    age* = 0
 
 
 let
@@ -23,7 +23,7 @@ doAssert steve.age == 100
 ```
 
 ## modifiers
-Like type definitions, `class` can have some modifiers.
+Like type definitions, `class` have some modifiers.
 ### `pub`
 It's instead of `*`.
 
@@ -48,7 +48,7 @@ class A {.open.}:
 class B of A:
   discard
 
-class B(A): # error!
+class B(A): # This will be classified as Alias
   discard
 
 # isn't marked with `{.open.}`
@@ -60,19 +60,25 @@ class D of C: # error!
 ```
 Superclass must be marked with `{.open.}`.
 
-Note: For now, only object can be inherited.
-
 ### Distinct
-Grammer is as follows:
+example:
 ```nim
 class B(distinct A):
   discard
 ```
 
+### Alias
+example:
+```nim
+class A(int):
+  discard
+# It's same as `type A = int`
+```
+
 
 ## Member variables and constructor
 `class` macro defines constructor from the result of parsing member variables.
-A member variables of class start with `var` and can be set to default values.
+Member variables of class start with `var` and can be set to default values.
 
 example:
 ```nim
@@ -82,6 +88,7 @@ class A:
 
 class B:
   var
-    c: string = "default"
-    d: float = 1.5
+    c = "default"
+    d = 1.5
 ```
+It works well without type annotations!
