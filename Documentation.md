@@ -91,7 +91,7 @@ Superclass must be marked with `{.open.}`.
 
 
 ### `super`
-In methods of class, `super` keyword is defined as Superclass.
+In methods of class, `super` keyword is defined to access superclass.
 ```nim
 from typetraits import name
 
