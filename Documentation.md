@@ -103,6 +103,7 @@ class B of A:
   concreteMethod =
     super.abstractMethod()
     echo &"Concrete method of {self.type.name}!!!"
+```
 
 
 ## Distinct
