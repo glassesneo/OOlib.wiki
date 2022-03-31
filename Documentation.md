@@ -36,7 +36,7 @@ class B:
 
 
 ## Member variables and constructor
-`class` macro auto-generates constructor from member variables in the class body.</br>
+`class` macro auto-generates constructor from member variables in the class body.<br>
 they start with `var` and can be set to default values.
 
 example:
@@ -62,7 +62,7 @@ let
 
 
 ## procedures
-`class` macro supports `proc`, `func`, `method`, `iterator`, `converter`, and `template`, with the only exception being `macro`.</br>
+`class` macro supports `proc`, `func`, `method`, `iterator`, `converter`, and `template`, with the only exception being `macro`.<br>
 For these, `self` is automatically inserted as the first argument.
 
 
