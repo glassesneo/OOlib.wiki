@@ -26,5 +26,5 @@ class pub Person:
 
 
 # auto define constructor
-let p = newPerson("myName")
+let p = Person.new("myName")
 ```
