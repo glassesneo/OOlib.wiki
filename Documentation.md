@@ -2,7 +2,7 @@
 ```nim
 import oolib
 
-# create Human type with `class` macro
+# create Person type with `class` macro
 class Person:
   var
     name*: string
