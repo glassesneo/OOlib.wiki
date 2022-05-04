@@ -49,11 +49,13 @@ class B:
 Data constants are constants that can be accessed from both a type and an instance.
 they start with `const` and their value must be set when a class is defined.
 ```nim
-class Car:
+class MoneySymbol:
+  const JPY = "¥"
+  const US = "$"
 ```
 
 ## Constructor
-`class` macro defines constructor automatically from definition of member variables in its body. Once a class is exported, a constructor is also exported.
+`class` defines constructor automatically from definition of member variables in its body. Once a class is exported, a constructor is also exported.
 
 example:
 ```nim
@@ -86,9 +88,7 @@ class Gun:
 let gun = Gun.new(6)
 ```
 
-
-
-## procedures
+## routines
 `class` macro supports `proc`, `func`, `method`, `iterator`, `converter`, and `template`, with the only exception being `macro`.<br>
 For these, `self` is automatically inserted as the first argument.
 
@@ -126,11 +126,14 @@ class B of A:
     echo &"Concrete method of {self.type.name}!!!"
 ```
 
-
 ## Distinct
 example:
 ```nim
-class B(distinct A)
+class Dollar(distinct int):
+  proc `+`(v: Dollar): Dollar {.borrow.}
+  proc `$`: string {.borrow.}
+
+echo 100.Dollar + 50.Dollar
 ```
 
 ## Alias
