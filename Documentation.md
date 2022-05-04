@@ -19,7 +19,7 @@ doAssert steve.name == "Steve"
 doAssert steve.age == 100
 ```
 
-## Export
+## export
 `pub` is instead of `*`.
 
 example:
@@ -31,7 +31,7 @@ class pub A
 class B
 ```
 
-## Member variables
+## member variables
 `class` can define member variables starting with `var` and they can be set to default values.
 ```nim
 class A:
@@ -45,7 +45,7 @@ class B:
     d = 1.5
 ```
 
-## Data constants
+## data constants
 Data constants are constants that can be accessed from both a type and an instance.
 they start with `const` and their value must be set when a class is defined.
 ```nim
@@ -54,7 +54,7 @@ class MoneySymbol:
   const US = "$"
 ```
 
-## Constructor
+## constructor
 `class` defines constructor automatically from definition of member variables in its body. Once a class is exported, a constructor is also exported.
 
 example:
@@ -69,7 +69,12 @@ class Sword:
 let sword = Sword.new(9)
 ```
 
-### Assistance with constructor definition
+### assistance with constructor definition
+`class` auto-inserts followings:
+- return type
+- member variables with default values as arguments of constructor
+- `self: Type` in the 1st line of constructor
+- `return self` in the last line of constructor
 ```nim
 class Gun:
   var
@@ -88,11 +93,20 @@ class Gun:
 let gun = Gun.new(6)
 ```
 
+### `{.noNewDef.}`
+Mark with {.noNewDef.} not to define constructor.
+```nim
+class Data {.noNewDef.}:
+  var x, y: int
+ 
+discard Data.new(1, 2) # error!
+```
+
 ## routines
-`class` macro supports `proc`, `func`, `method`, `iterator`, `converter`, and `template`, with the only exception being `macro`.<br>
+`class` supports `proc`, `func`, `method`, `iterator`, `converter`, and `template`, with the only exception being `macro`.<br>
 For these, `self` is automatically inserted as the first argument.
 
-## Inheritance
+## inheritance
 Inheritance is done as follows:
 ```nim
 # Mark {.open.} to be inheritable
@@ -126,7 +140,7 @@ class B of A:
     echo &"Concrete method of {self.type.name}!!!"
 ```
 
-## Distinct
+## distinct
 example:
 ```nim
 class Dollar(distinct int):
@@ -136,12 +150,15 @@ class Dollar(distinct int):
 echo 100.Dollar + 50.Dollar
 ```
 
-## Alias
+## alias
 example:
 ```nim
 # It's same as `type A = int`
 class A(int)
 ```
+
+## implementation
+class can implement `protocol`, described below.
 
 # isClass
 It returns whether a type is class or not.
@@ -154,3 +171,4 @@ let a = A()
 # Both are available
 assert A.isClass()
 assert a.isClass()
+```
