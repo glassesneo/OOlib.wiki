@@ -73,7 +73,7 @@ let sword = Sword.new(9)
 `class` auto-inserts followings:
 - return type
 - member variables with default values as arguments of constructor
-- `self: Type` in the 1st line of constructor
+- `var self: Type` in the 1st line of constructor
 - `return self` in the last line of constructor
 ```nim
 class Gun:
