@@ -293,7 +293,6 @@ let player2 = Player.new(hatchet)
 ```
 
 # isProtocol
-# isClass
 It returns whether a type is protocol or not.
 example:
 ```nim
