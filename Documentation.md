@@ -2,7 +2,7 @@
 ```nim
 import oolib
 
-# create Person type with `class` macro
+# create Person type
 class Person:
   var
     name*: string
@@ -93,7 +93,7 @@ class Gun:
 let gun = Gun.new(6)
 ```
 
-### `{.noNewDef.}`
+### {.noNewDef.}
 Mark with {.noNewDef.} not to define constructor.
 ```nim
 class Data {.noNewDef.}:
@@ -105,6 +105,31 @@ discard Data.new(1, 2) # error!
 ## routines
 `class` supports `proc`, `func`, `method`, `iterator`, `converter`, and `template`, with the only exception being `macro`.<br>
 For these, `self` is automatically inserted as the first argument.
+
+## omission of body
+`class` can omit its body.
+```nim
+class A:
+  discard
+# is same as
+class B
+```
+
+## generics
+Generic types are supported only in normal classes for now and cannot be used in member variables.
+```nim
+class A[T]:
+
+  proc f1[T](s: seq[T]) =
+    for i in s:
+      echo i
+
+let a1 = A[int].new()
+let a2 = A[string].new()
+
+a1.f1 @[4, 2, 4]
+a2.f1 @["a", "b"]
+```
 
 ## inheritance
 Inheritance is done as follows:
@@ -241,6 +266,9 @@ class Discard impl SNS:
   var username: string
   var mail {.ignored.}: string
   var password {.ignored.}: string
+
+  proc verify() {.ignored.} =
+    discard
 ```
 
 ## toInterface
