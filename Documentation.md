@@ -150,7 +150,7 @@ class D of C
 ```
 Superclass must be marked with `{.open.}`.
 
-### `super`
+### super
 In methods of class, `super` keyword is defined to access superclass.
 ```nim
 from typetraits import name
