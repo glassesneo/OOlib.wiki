@@ -158,7 +158,7 @@ class A(int)
 ```
 
 ## implementation
-class can implement `protocol`, described below.
+class can implement `protocol`, described later.
 
 # isClass
 It returns whether a type is class or not.
@@ -171,4 +171,110 @@ let a = A()
 # Both are available
 assert A.isClass()
 assert a.isClass()
+```
+
+# protocol
+`protocol` provides tuple for interface. For now, multiple implementation is not supported.
+```nim
+protocol Animal:
+  var scientificName: string
+
+  proc breathe()
+  proc roar()
+
+class Cat impl Animal:
+  var scientificName: string
+  var name {.ignored.}: string
+
+  proc breathe() =
+    echo "breathed!"
+
+  proc roar() =
+    echo "meow!"
+
+class Dog impl Animal:
+  var scientificName: string
+  var name {.ignored.}: string
+
+  proc breathe() =
+    echo "breathed!"
+
+  proc roar() =
+    echo "bark!"
+
+let cat = Cat.new("Felis catus", "Leo").toInterface()
+let dog = Dog.new("Canis lupus familiaris", "Wolf").toInterface()
+
+cat.breathe()
+cat.roar()
+dog.breathe()
+dog.roar()
+```
+
+## export
+`pub` is instead of `*`.
+
+## member variables
+`protocol` can define member variables starting with `var` and they cannot be set to default values.
+
+## procedures
+`protocol` can force `class` to implement procedures.
+```nim
+protocol Walkable:
+  proc walk()
+
+class Person impl Walkable:
+  proc walk() = echo "Walking!"
+
+# error!
+class Robot impl Walkable:
+  proc run() = echo "Running!"
+```
+
+## {.ignored.}
+Mark with `{.ignored.}` to ignore properties that isn't defined in `protocol`.
+```nim
+protocol SNS:
+  var username: string
+
+class Discard impl SNS:
+  var username: string
+  var mail {.ignored.}: string
+  var password {.ignored.}: string
+```
+
+## toInterface
+a class that implements a protocol has `toInterface()` to be converted to interface.
+```nim
+protocol Weapon:
+  var offence: int
+
+class Sword impl Weapon:
+  var offence: int
+
+class Hatchet impl Weapon:
+  var offence: int
+
+class Player:
+  var equipment: Weapon
+
+let sword = Sword.new(5).toInterface()
+let hatchet = Hatchet.new(4).toInterface()
+let player1 = Player.new(sword)
+let player2 = Player.new(hatchet)
+```
+
+# isProtocol
+# isClass
+It returns whether a type is protocol or not.
+example:
+```nim
+protocol A:
+  var val1: int
+
+let a: A = (val1: 1)
+
+# Both are available
+assert A.isProtocol()
+assert a.isProtocol()
 ```
