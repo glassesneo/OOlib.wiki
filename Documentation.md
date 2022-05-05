@@ -65,7 +65,7 @@ class Sword:
   proc attack() =
     echo "attack!"
 
-# `Sword.new is automatically defined.
+# `Sword.new` is automatically defined.
 let sword = Sword.new(9)
 ```
 
