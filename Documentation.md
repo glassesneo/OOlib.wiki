@@ -69,6 +69,16 @@ class Sword:
 let sword = Sword.new(9)
 ```
 
+When a variable has a default value, an arguments of constructor has a default value just like it.
+```nim
+class List:
+  items: seq[string] = @[]
+
+var
+  list1 = List.new(@["apple", "orange"])
+  list2 = List.new()
+```
+
 ### assistance with constructor definition
 `class` auto-inserts followings:
 - return type
