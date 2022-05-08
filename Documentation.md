@@ -69,7 +69,7 @@ class Sword:
 let sword = Sword.new(9)
 ```
 
-When a variable has a default value, an arguments of constructor has a default value just like it.
+When a variable has a default value, an argument of constructor has a default value just like it.
 ```nim
 class List:
   items: seq[string] = @[]
