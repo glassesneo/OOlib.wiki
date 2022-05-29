@@ -170,7 +170,7 @@ class A {.open.}:
     echo &"Abstract method of {self.type.name}!!!"
 
 class B of A:
-  concreteMethod =
+  method concreteMethod =
     super.abstractMethod()
     echo &"Concrete method of {self.type.name}!!!"
 ```
